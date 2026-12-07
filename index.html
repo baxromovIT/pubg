@@ -1,0 +1,1831 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechNova UZ — Zamonaviy Kompyuterlar, Noutbuklar va Texnika Do'koni</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            nova: {
+              bg: '#FFFFFF',
+              surface: '#F8FAFC',
+              subtle: '#F1F5F9',
+              ink: '#0F172A',
+              muted: '#475569',
+              blue: '#2563EB',
+              teal: '#0D9488',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+
+    /* Yorug' va toza scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F8FAFC;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #2563EB;
+    }
+
+    /* Glassmorphic Light Header */
+    .glass-light-nav {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    /* Yorug' gradient mesh Hero foni */
+    .hero-light-mesh {
+      background-color: #F8FAFC;
+      background-image:
+        radial-gradient(at 85% 15%, rgba(37, 99, 235, 0.12) 0px, transparent 50%),
+        radial-gradient(at 15% 85%, rgba(13, 148, 136, 0.10) 0px, transparent 50%),
+        radial-gradient(at 50% 50%, rgba(255, 255, 255, 0.9) 0px, transparent 100%);
+    }
+
+    /* Minimalist Apple/Linear uslubidagi karta */
+    .product-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .product-card:hover {
+      border-color: #93C5FD;
+      transform: translateY(-6px);
+      box-shadow: 0 22px 40px -15px rgba(15, 23, 42, 0.08), 0 8px 16px -8px rgba(37, 99, 235, 0.1);
+    }
+
+    /* Ideal tugmalar (Tactile & Crisp) */
+    .btn-nova-primary {
+      background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px 0 rgba(37, 99, 235, 0.28);
+      transition: all 0.22s ease;
+    }
+    .btn-nova-primary:hover {
+      background: linear-gradient(135deg, #1D4ED8 0%, #1E40AF 100%);
+      box-shadow: 0 8px 22px 0 rgba(37, 99, 235, 0.38);
+      transform: translateY(-1.5px);
+    }
+    .btn-nova-primary:active {
+      transform: scale(0.97);
+    }
+
+    .btn-nova-secondary {
+      background: #FFFFFF;
+      color: #0F172A;
+      border: 1px solid #CBD5E1;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      transition: all 0.22s ease;
+    }
+    .btn-nova-secondary:hover {
+      background: #F8FAFC;
+      border-color: #2563EB;
+      color: #2563EB;
+      transform: translateY(-1.5px);
+    }
+    .btn-nova-secondary:active {
+      transform: scale(0.97);
+    }
+
+    .btn-nova-teal {
+      background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px 0 rgba(13, 148, 136, 0.25);
+      transition: all 0.22s ease;
+    }
+    .btn-nova-teal:hover {
+      filter: brightness(1.06);
+      box-shadow: 0 8px 20px 0 rgba(13, 148, 136, 0.35);
+      transform: translateY(-1.5px);
+    }
+    .btn-nova-teal:active {
+      transform: scale(0.97);
+    }
+
+    /* Modal Backdrop */
+    .modal-light-backdrop {
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(6px);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- 1. YUQORI E'LON VA ALOQA PANELI (TOP ANNOUNCEMENT BAR) -->
+  <div class="bg-slate-900 text-white text-xs sm:text-sm py-2.5 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-5 text-slate-300">
+        <span class="flex items-center gap-1.5">
+          <i class="fa-solid fa-location-dot text-teal-400"></i>
+          Toshkent, Amir Temur shoh ko'chasi, 45
+        </span>
+        <span class="hidden md:flex items-center gap-1.5">
+          <i class="fa-solid fa-truck-fast text-blue-400"></i>
+          Toshkent bo'ylab 2 soatda bepul yetkazish
+        </span>
+      </div>
+      <div class="flex items-center gap-4">
+        <button onclick="copyPromoCode('NOVA10')" class="inline-flex items-center gap-1.5 text-slate-200 hover:text-white transition cursor-pointer" title="Nusxa olish uchun bosing">
+          <i class="fa-solid fa-tag text-teal-400"></i>
+          <span>Promokod:</span>
+          <span class="bg-white/15 border border-white/25 px-2 py-0.5 rounded-md font-bold text-teal-300 tracking-wide">NOVA10</span>
+          <span class="text-slate-300">(-10%)</span>
+        </button>
+        <a href="tel:+99850 117 44 35" class="hidden sm:inline-flex items-center gap-1.5 font-semibold text-white hover:text-blue-300 transition">
+          <i class="fa-solid fa-phone text-blue-400"></i> +998 (50)  117 44 35  
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. STICKY GLASSMORPHIC LIGHT HEADER -->
+  <header class="sticky top-0 z-40 glass-light-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Brend Logotipi -->
+      <a href="#" class="flex items-center gap-3 shrink-0 group">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-600 to-teal-500 flex items-center justify-center shadow-md shadow-blue-600/20 group-hover:scale-105 transition">
+          <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <rect x="2" y="3" width="20" height="14" rx="2.5"></rect>
+            <path d="M8 21h8M12 17v4"></path>
+            <circle cx="12" cy="10" r="2.2"></circle>
+          </svg>
+        </div>
+        <div>
+          <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-slate-900">Tech<span class="text-blue-600">Nova</span></span>
+          <span class="block text-[10px] uppercase tracking-widest text-slate-500 font-bold -mt-1">Official Hardware Store</span>
+        </div>
+      </a>
+
+      <!-- Jonli Qidiruv (Desktop) -->
+      <div class="hidden md:flex flex-1 max-w-xl relative">
+        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+        <input
+          type="text"
+          id="searchInput"
+          oninput="handleSearch(this.value)"
+          placeholder="Noutbuk, videokarta, monitor yoki brend qidiring..."
+          class="w-full bg-slate-100/80 hover:bg-slate-100 focus:bg-white border border-slate-200 focus:border-blue-600 rounded-2xl pl-11 pr-10 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-4 focus:ring-blue-600/10 transition"
+        />
+        <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1 cursor-pointer">
+          <i class="fa-solid fa-circle-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Asosiy Tugmalar -->
+      <div class="flex items-center gap-2.5">
+        <a href="#builder-section" class="btn-nova-secondary px-4 py-2.5 rounded-2xl text-sm font-bold flex items-center gap-2">
+          <i class="fa-solid fa-sliders text-teal-600"></i>
+          <span class="hidden lg:inline">PC Konfigurator</span>
+        </a>
+
+        <!-- Sevimlilar (Wishlist) -->
+        <button onclick="openWishlistModal()" class="btn-nova-secondary relative p-2.5 sm:px-3.5 sm:py-2.5 rounded-2xl text-slate-700 hover:text-rose-600 flex items-center gap-2 cursor-pointer" title="Sevimli mahsulotlar">
+          <i class="fa-regular fa-heart text-base"></i>
+          <span id="wishlistBadge" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-rose-500 text-white text-[11px] font-bold flex items-center justify-center shadow">0</span>
+        </button>
+
+        <!-- Savatcha -->
+        <button onclick="toggleCartDrawer(true)" class="btn-nova-primary relative px-4 sm:px-5 py-2.5 rounded-2xl text-sm font-bold flex items-center gap-2.5 cursor-pointer">
+          <i class="fa-solid fa-bag-shopping text-base"></i>
+          <span class="hidden sm:inline">Savatcha</span>
+          <span id="cartBadge" class="bg-white text-blue-600 px-2 py-0.5 rounded-lg text-xs font-extrabold">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Tezkor Kategoriya Mega-Pills va Mobil Qidiruv -->
+    <div class="border-t border-slate-200/70 bg-white/95">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-4 overflow-x-auto no-scrollbar">
+        <div class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-600 shrink-0">
+          <button onclick="quickJumpCategory('laptop')" class="px-3 py-1.5 rounded-xl hover:bg-blue-50 hover:text-blue-600 transition cursor-pointer flex items-center gap-1.5">
+            <i class="fa-solid fa-laptop text-blue-600"></i> Noutbuklar
+          </button>
+          <button onclick="quickJumpCategory('pc')" class="px-3 py-1.5 rounded-xl hover:bg-blue-50 hover:text-blue-600 transition cursor-pointer flex items-center gap-1.5">
+            <i class="fa-solid fa-desktop text-teal-600"></i> Tayyor PC
+          </button>
+          <button onclick="quickJumpCategory('gpu')" class="px-3 py-1.5 rounded-xl hover:bg-blue-50 hover:text-blue-600 transition cursor-pointer flex items-center gap-1.5">
+            <i class="fa-solid fa-microchip text-indigo-600"></i> Videokartalar
+          </button>
+          <button onclick="quickJumpCategory('monitor')" class="px-3 py-1.5 rounded-xl hover:bg-blue-50 hover:text-blue-600 transition cursor-pointer flex items-center gap-1.5">
+            <i class="fa-solid fa-tv text-sky-600"></i> Monitorlar
+          </button>
+          <button onclick="quickJumpCategory('accessory')" class="px-3 py-1.5 rounded-xl hover:bg-blue-50 hover:text-blue-600 transition cursor-pointer flex items-center gap-1.5">
+            <i class="fa-solid fa-keyboard text-emerald-600"></i> Aksessuarlar
+          </button>
+        </div>
+        <div class="hidden lg:flex items-center gap-4 text-xs font-medium text-slate-500 shrink-0">
+          <span class="flex items-center gap-1 text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">
+            <i class="fa-solid fa-circle-check"></i> 0% Muddatli to'lov (12 oy)
+          </span>
+        </div>
+      </div>
+
+      <!-- Mobil qidiruv -->
+      <div class="md:hidden px-4 pb-3">
+        <div class="relative">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+          <input
+            type="text"
+            id="mobileSearchInput"
+            oninput="handleSearch(this.value)"
+            placeholder="Mahsulot qidirish..."
+            class="w-full bg-slate-100 border border-slate-200 focus:bg-white focus:border-blue-600 rounded-xl pl-10 pr-4 py-2 text-sm text-slate-900 focus:outline-none"
+          />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. ASIMMETRIK SPLIT HERO SEKSIYA -->
+  <section class="hero-light-mesh pt-10 pb-16 lg:py-20 border-b border-slate-200/80 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Chap matn qismi -->
+        <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-blue-200 shadow-sm text-blue-700 text-xs sm:text-sm font-bold">
+            <span class="w-2 h-2 rounded-full bg-teal-500 animate-ping"></span>
+            Yangi 2026-yilgi Flagman Texnikalar Keldi
+          </div>
+
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[56px] leading-[1.12] tracking-tight text-slate-900">
+            Ish va O'yin Uchun <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-500">Mukammal Texnika</span> Markazi
+          </h1>
+
+          <p class="text-slate-600 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            Apple MacBook Pro, ASUS ROG noutbuklari, NVIDIA RTX 4090 videokartalari va dasturchilar uchun maxsus yig'ilgan ish stansiyalari rasmiy 24 oylik kafolat bilan.
+          </p>
+
+          <!-- CTA Tugmalar -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="#catalog" class="btn-nova-primary px-7 py-4 rounded-2xl font-bold text-base flex items-center gap-2.5">
+              <span>Katalogni ko'rish</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a href="#builder-section" class="btn-nova-secondary px-7 py-4 rounded-2xl font-bold text-base flex items-center gap-2.5">
+              <i class="fa-solid fa-wand-magic-sparkles text-teal-600"></i>
+              <span>PC Konfigurator</span>
+            </a>
+          </div>
+
+          <!-- Ishonch ko'rsatkichlari -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200 max-w-lg mx-auto lg:mx-0">
+            <div>
+              <p class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900">5 000+</p>
+              <p class="text-xs sm:text-sm text-slate-500 font-medium">Mamnun mijozlar</p>
+            </div>
+            <div>
+              <p class="font-display font-extrabold text-2xl sm:text-3xl text-blue-600">24 oy</p>
+              <p class="text-xs sm:text-sm text-slate-500 font-medium">Rasmiy kafolat</p>
+            </div>
+            <div>
+              <p class="font-display font-extrabold text-2xl sm:text-3xl text-teal-600">2 soat</p>
+              <p class="text-xs sm:text-sm text-slate-500 font-medium">Tezkor yetkazish</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- O'ng rasm va suzuvchi (floating) glass kartalar -->
+        <div class="lg:col-span-6 relative">
+          <div class="relative rounded-3xl overflow-hidden bg-white p-3 border border-slate-200 shadow-2xl shadow-slate-900/10">
+            <div class="relative rounded-2xl overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=1200&q=85"
+                onerror="this.src='https://placehold.co/800x600/F8FAFC/2563EB?text=TechNova+Pro+Workstation'"
+                alt="Modern Minimalist Workstation Setup"
+                class="w-full h-[360px] sm:h-[430px] object-cover object-center"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent"></div>
+
+              <!-- Yuqori suzuvchi spec karta -->
+              <div class="hidden sm:flex items-center gap-3 absolute top-4 right-4 bg-white/90 backdrop-blur-md border border-white px-4 py-2.5 rounded-2xl shadow-lg">
+                <div class="w-9 h-9 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center font-bold">
+                  <i class="fa-solid fa-bolt"></i>
+                </div>
+                <div>
+                  <p class="text-[11px] font-bold uppercase text-slate-400">Hafta Flagmani</p>
+                  <p class="text-xs font-extrabold text-slate-900">M3 Max & RTX 4090 Seriya</p>
+                </div>
+              </div>
+
+              <!-- Pastki suzuvchi mahsulot kartasi -->
+              <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md border border-slate-200 rounded-2xl p-4 shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                <div>
+                  <span class="inline-block text-[11px] font-extrabold text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded-md">ENG KO'P SOTILGAN</span>
+                  <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 mt-1">Apple MacBook Pro 16" M3 Max</h3>
+                  <p class="text-xs text-slate-500">36GB Unified RAM • 1TB SSD • Space Black</p>
+                </div>
+                <div class="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end">
+                  <div class="text-left sm:text-right">
+                    <span class="text-xs text-slate-400 line-through block">41 500 000 so'm</span>
+                    <span class="font-display font-extrabold text-base sm:text-lg text-blue-600">38 900 000 so'm</span>
+                  </div>
+                  <button onclick="addToCart(1)" class="btn-nova-primary px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm shrink-0 cursor-pointer">
+                    <i class="fa-solid fa-bag-shopping mr-1"></i> Olish
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. AFZALLIKLAR PANELI (CLEAN CARDS) -->
+  <section class="py-10 bg-white border-b border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="flex items-center gap-4 p-5 rounded-2xl bg-slate-50 border border-slate-200/70">
+        <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center text-xl shrink-0">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <div>
+          <h4 class="font-display font-bold text-slate-900 text-sm">2 Yil Rasmiy Kafolat</h4>
+          <p class="text-xs text-slate-500 mt-0.5">Barcha mahsulotlarga servis kafolati</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4 p-5 rounded-2xl bg-slate-50 border border-slate-200/70">
+        <div class="w-12 h-12 rounded-2xl bg-teal-100 text-teal-600 flex items-center justify-center text-xl shrink-0">
+          <i class="fa-solid fa-truck-fast"></i>
+        </div>
+        <div>
+          <h4 class="font-display font-bold text-slate-900 text-sm">Bepul Tezkor Yetkazish</h4>
+          <p class="text-xs text-slate-500 mt-0.5">Toshkentda 2 soatda, viloyatlarga 24 soatda</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4 p-5 rounded-2xl bg-slate-50 border border-slate-200/70">
+        <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-xl shrink-0">
+          <i class="fa-solid fa-percent"></i>
+        </div>
+        <div>
+          <h4 class="font-display font-bold text-slate-900 text-sm">0% Muddatli To'lov</h4>
+          <p class="text-xs text-slate-500 mt-0.5">Uzum Nasiya, Alif va Payme orqali</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4 p-5 rounded-2xl bg-slate-50 border border-slate-200/70">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl shrink-0">
+          <i class="fa-solid fa-award"></i>
+        </div>
+        <div>
+          <h4 class="font-display font-bold text-slate-900 text-sm">100% Original Mahsulot</h4>
+          <p class="text-xs text-slate-500 mt-0.5">Rasmiy distribyutorlardan to'g'ridan-to'g'ri</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. ASOSIY MAHSULOTLAR KATALOGI VA FILTRLAR -->
+  <main id="catalog" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+      <div>
+        <span class="text-blue-600 font-extrabold text-xs uppercase tracking-widest">Keng Tanlov</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-1">Mahsulotlar Katalogi</h2>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <span id="resultsCount" class="text-sm font-medium text-slate-500 mr-1">12 ta mahsulot</span>
+        <select id="sortSelect" onchange="handleSort(this.value)" class="bg-white border border-slate-300 hover:border-blue-600 focus:border-blue-600 text-slate-800 font-semibold text-sm rounded-2xl px-4 py-2.5 focus:outline-none cursor-pointer shadow-sm">
+          <option value="featured">Saralash: Ommabop</option>
+          <option value="price-asc">Narx: Arzondan qimmatga</option>
+          <option value="price-desc">Narx: Qimmatdan arzonga</option>
+          <option value="rating">Reyting: Eng yuqori</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Kategoriya tugmalari -->
+    <div class="flex items-center gap-2.5 overflow-x-auto pb-3 mb-4 no-scrollbar" id="categoryTabs">
+      <button onclick="filterCategory('all')" data-cat="all" class="cat-btn px-5 py-2.5 rounded-2xl text-sm font-bold whitespace-nowrap transition cursor-pointer bg-blue-600 text-white shadow-md shadow-blue-600/20">
+        Barchasi
+      </button>
+      <button onclick="filterCategory('laptop')" data-cat="laptop" class="cat-btn px-5 py-2.5 rounded-2xl text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+        Noutbuklar
+      </button>
+      <button onclick="filterCategory('pc')" data-cat="pc" class="cat-btn px-5 py-2.5 rounded-2xl text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+        Tayyor PC
+      </button>
+      <button onclick="filterCategory('monitor')" data-cat="monitor" class="cat-btn px-5 py-2.5 rounded-2xl text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+        Monitorlar
+      </button>
+      <button onclick="filterCategory('gpu')" data-cat="gpu" class="cat-btn px-5 py-2.5 rounded-2xl text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+        Videokartalar
+      </button>
+      <button onclick="filterCategory('accessory')" data-cat="accessory" class="cat-btn px-5 py-2.5 rounded-2xl text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+        Aksessuarlar
+      </button>
+    </div>
+
+    <!-- Brendlar bo'yicha filter pills -->
+    <div class="flex items-center gap-2 overflow-x-auto pb-4 mb-8 no-scrollbar">
+      <span class="text-xs font-bold uppercase tracking-wider text-slate-400 mr-1 shrink-0">Brendlar:</span>
+      <button onclick="filterBrand('all')" data-brand="all" class="brand-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer bg-slate-900 text-white">
+        Barcha brendlar
+      </button>
+      <button onclick="filterBrand('Apple')" data-brand="Apple" class="brand-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer bg-white border border-slate-200 text-slate-600 hover:border-blue-600 hover:text-blue-600">
+        Apple
+      </button>
+      <button onclick="filterBrand('ASUS')" data-brand="ASUS" class="brand-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer bg-white border border-slate-200 text-slate-600 hover:border-blue-600 hover:text-blue-600">
+        ASUS
+      </button>
+      <button onclick="filterBrand('MSI')" data-brand="MSI" class="brand-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer bg-white border border-slate-200 text-slate-600 hover:border-blue-600 hover:text-blue-600">
+        MSI
+      </button>
+      <button onclick="filterBrand('NVIDIA')" data-brand="NVIDIA" class="brand-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer bg-white border border-slate-200 text-slate-600 hover:border-blue-600 hover:text-blue-600">
+        NVIDIA
+      </button>
+      <button onclick="filterBrand('Logitech')" data-brand="Logitech" class="brand-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer bg-white border border-slate-200 text-slate-600 hover:border-blue-600 hover:text-blue-600">
+        Logitech
+      </button>
+      <button onclick="filterBrand('Samsung')" data-brand="Samsung" class="brand-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer bg-white border border-slate-200 text-slate-600 hover:border-blue-600 hover:text-blue-600">
+        Samsung
+      </button>
+    </div>
+
+    <!-- Mahsulotlar Grid -->
+    <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <!-- JavaScript orqali yuklanadi -->
+    </div>
+
+    <!-- Topilmagan holat -->
+    <div id="emptyState" class="hidden text-center py-20 bg-slate-50 rounded-3xl border border-slate-200">
+      <div class="w-16 h-16 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center text-2xl mx-auto mb-4">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </div>
+      <h3 class="font-display font-bold text-xl text-slate-900">Mos mahsulot topilmadi</h3>
+      <p class="text-slate-500 text-sm mt-1 mb-5">Boshqa kategoriya, brend yoki qidiruv so'zini sinab ko'ring</p>
+      <button onclick="resetFilters()" class="btn-nova-primary px-6 py-2.5 rounded-2xl text-sm font-bold cursor-pointer">
+        Barcha filtrlarni tozalash
+      </button>
+    </div>
+  </main>
+
+  <!-- 6. SMART PC BUILDER / KONFIGURATOR STUDIYASI (LIGHT MODE) -->
+  <section id="builder-section" class="py-16 bg-slate-50 border-y border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-extrabold uppercase tracking-wider mb-2">
+          Interaktiv Konstruktor
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900">
+          O'z Kompyuteringizni O'zingiz Yig'ing
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-2">
+          Komponentlarni tanlang — tizim avtomatik ravishda moslikni, quvvat sarfini (Watt) va o'yinlardagi FPS ko'rsatkichini hisoblaydi.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-xl shadow-slate-900/5 p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Komponent tanlash maydonlari -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">
+                <i class="fa-solid fa-microchip text-blue-600 mr-1"></i> Protsessor (CPU)
+              </label>
+              <select id="buildCpu" onchange="updateBuilder()" class="w-full bg-slate-50 hover:bg-slate-100 focus:bg-white border border-slate-300 focus:border-blue-600 rounded-2xl px-4 py-3 text-sm font-semibold text-slate-900 focus:outline-none cursor-pointer">
+                <option value="3200000" data-name="Intel Core i5-14400F" data-score="74" data-watt="65">Intel Core i5-14400F (3 200 000 so'm)</option>
+                <option value="5400000" data-name="Intel Core i7-14700K" data-score="89" data-watt="125" selected>Intel Core i7-14700K (5 400 000 so'm)</option>
+                <option value="7900000" data-name="Intel Core i9-14900K" data-score="99" data-watt="150">Intel Core i9-14900K (7 900 000 so'm)</option>
+                <option value="6200000" data-name="AMD Ryzen 7 7800X3D" data-score="96" data-watt="120">AMD Ryzen 7 7800X3D (6 200 000 so'm)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">
+                <i class="fa-solid fa-vr-cardboard text-teal-600 mr-1"></i> Videokarta (GPU)
+              </label>
+              <select id="buildGpu" onchange="updateBuilder()" class="w-full bg-slate-50 hover:bg-slate-100 focus:bg-white border border-slate-300 focus:border-blue-600 rounded-2xl px-4 py-3 text-sm font-semibold text-slate-900 focus:outline-none cursor-pointer">
+                <option value="4800000" data-name="RTX 4060 8GB" data-score="70" data-watt="115">NVIDIA RTX 4060 8GB (4 800 000 so'm)</option>
+                <option value="8500000" data-name="RTX 4070 Super 12GB" data-score="87" data-watt="220" selected>NVIDIA RTX 4070 Super 12GB (8 500 000 so'm)</option>
+                <option value="14900000" data-name="RTX 4080 Super 16GB" data-score="95" data-watt="320">NVIDIA RTX 4080 Super 16GB (14 900 000 so'm)</option>
+                <option value="24500000" data-name="RTX 4090 24GB" data-score="100" data-watt="450">NVIDIA RTX 4090 24GB (24 500 000 so'm)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">
+                <i class="fa-solid fa-memory text-indigo-600 mr-1"></i> Tezkor Xotira (RAM)
+              </label>
+              <select id="buildRam" onchange="updateBuilder()" class="w-full bg-slate-50 hover:bg-slate-100 focus:bg-white border border-slate-300 focus:border-blue-600 rounded-2xl px-4 py-3 text-sm font-semibold text-slate-900 focus:outline-none cursor-pointer">
+                <option value="1100000" data-name="16GB DDR5" data-watt="10">16GB DDR5 5600MHz (1 100 000 so'm)</option>
+                <option value="1950000" data-name="32GB DDR5" data-watt="15" selected>32GB DDR5 6000MHz (1 950 000 so'm)</option>
+                <option value="3800000" data-name="64GB DDR5" data-watt="25">64GB DDR5 6400MHz (3 800 000 so'm)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">
+                <i class="fa-solid fa-hard-drive text-sky-600 mr-1"></i> Xotira (NVMe SSD)
+              </label>
+              <select id="buildSsd" onchange="updateBuilder()" class="w-full bg-slate-50 hover:bg-slate-100 focus:bg-white border border-slate-300 focus:border-blue-600 rounded-2xl px-4 py-3 text-sm font-semibold text-slate-900 focus:outline-none cursor-pointer">
+                <option value="950000" data-name="1TB NVMe" data-watt="8" selected>1TB Samsung 990 Pro (950 000 so'm)</option>
+                <option value="1850000" data-name="2TB NVMe" data-watt="10">2TB Samsung 990 Pro (1 850 000 so'm)</option>
+                <option value="3500000" data-name="4TB NVMe" data-watt="12">4TB Kingston Fury (3 500 000 so'm)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">
+              <i class="fa-solid fa-fan text-emerald-600 mr-1"></i> Korpus va Sovutish Tizimi
+            </label>
+            <select id="buildCase" onchange="updateBuilder()" class="w-full bg-slate-50 hover:bg-slate-100 focus:bg-white border border-slate-300 focus:border-blue-600 rounded-2xl px-4 py-3 text-sm font-semibold text-slate-900 focus:outline-none cursor-pointer">
+              <option value="2800000" data-name="NZXT H6 Flow White + 240mm AIO" data-watt="45" selected>NZXT H6 Flow White + 240mm Suvli Sovutish (2 800 000 so'm)</option>
+              <option value="4100000" data-name="Lian Li O11 Vision + 360mm LCD AIO" data-watt="60">Lian Li O11 Vision + 360mm Ekranli AIO (4 100 000 so'm)</option>
+              <option value="1900000" data-name="DeepCool CH560 + Tower Cooler" data-watt="30">DeepCool CH560 Minimal + Havo Sovutish (1 900 000 so'm)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Jonli tahlil va natija paneli -->
+        <div class="lg:col-span-5 bg-slate-50 border border-slate-200 rounded-3xl p-6 space-y-5">
+          <div class="flex items-center justify-between">
+            <span id="compatBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
+              <i class="fa-solid fa-circle-check"></i> Moslik: 100% Ideal
+            </span>
+            <span class="text-xs font-semibold text-slate-500">Quvvat sarfi: <strong id="buildWatt" class="text-slate-900">443W</strong></span>
+          </div>
+
+          <!-- FPS ko'rsatkichlari -->
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 space-y-3">
+            <div class="flex justify-between items-center text-xs">
+              <span class="font-bold text-slate-600">1080p Ultra FPS:</span>
+              <span id="fps1080" class="font-extrabold text-blue-600 text-sm">~215 FPS</span>
+            </div>
+            <div class="flex justify-between items-center text-xs">
+              <span class="font-bold text-slate-600">2K (1440p) Ultra FPS:</span>
+              <span id="fps2k" class="font-extrabold text-teal-600 text-sm">~165 FPS</span>
+            </div>
+            <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+              <div id="buildProgress" class="bg-gradient-to-r from-blue-600 to-teal-500 h-full transition-all duration-300" style="width: 88%"></div>
+            </div>
+          </div>
+
+          <p class="text-xs text-slate-500 leading-relaxed">
+            <i class="fa-solid fa-gift text-blue-600 mr-1"></i>
+            Ona plata (Z790/B650), 850W 80+ Gold blok pitaniya, bepul professional yig'ish va Windows 11 Pro o'rnatish kiritilgan.
+          </p>
+
+          <div class="pt-4 border-t border-slate-200 space-y-4">
+            <div class="flex items-baseline justify-between">
+              <span class="text-sm font-semibold text-slate-500">Umumiy qiymati:</span>
+              <span id="buildTotalPrice" class="font-display font-extrabold text-2xl text-slate-900">21 100 000 so'm</span>
+            </div>
+            <button onclick="addCustomBuildToCart()" class="btn-nova-teal w-full py-4 rounded-2xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer">
+              <i class="fa-solid fa-bag-shopping"></i>
+              <span>Yig'ilgan PC'ni Savatchaga Qo'shish</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. MIJOZLAR FIKRLARI (TESTIMONIALS) -->
+  <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="text-blue-600 font-extrabold text-xs uppercase tracking-widest">Mijozlar Ishonchi</span>
+      <h2 class="font-display font-extrabold text-3xl text-slate-900 mt-1">Xaridorlarimiz Nima Deydi?</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-slate-50 border border-slate-200/80 rounded-3xl p-6 space-y-4">
+        <div class="flex items-center gap-1 text-amber-400 text-sm">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        </div>
+        <p class="text-slate-600 text-sm leading-relaxed">
+          "MacBook Pro 16 M3 Max buyurtma qildim. Toshkent bo'ylab 1.5 soatda yangi, muhrlangan qutida olib kelib berishdi. Xizmat sifati a'lo darajada!"
+        </p>
+        <div class="flex items-center gap-3 pt-2">
+          <div class="w-10 h-10 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center text-sm">SA</div>
+          <div>
+            <h4 class="font-bold text-sm text-slate-900">Sardor Abdullayev</h4>
+            <p class="text-xs text-slate-500">Senior iOS Dasturchi</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-slate-50 border border-slate-200/80 rounded-3xl p-6 space-y-4">
+        <div class="flex items-center gap-1 text-amber-400 text-sm">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        </div>
+        <p class="text-slate-600 text-sm leading-relaxed">
+          "PC Konfigurator orqali RTX 4070 Super va i7-14700K yig'dirdim. Kabellari juda chiroyli terilgan, harorati past va o'yinlarda juda tez ishlaydi."
+        </p>
+        <div class="flex items-center gap-3 pt-2">
+          <div class="w-10 h-10 rounded-full bg-teal-600 text-white font-bold flex items-center justify-center text-sm">JM</div>
+          <div>
+            <h4 class="font-bold text-sm text-slate-900">Javohir Mirzayev</h4>
+            <p class="text-xs text-slate-500">3D Dizayner va Geymer</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-slate-50 border border-slate-200/80 rounded-3xl p-6 space-y-4">
+        <div class="flex items-center gap-1 text-amber-400 text-sm">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        </div>
+        <p class="text-slate-600 text-sm leading-relaxed">
+          "Samarqandga Samsung Odyssey G9 monitorini buyurtma berdim. Ertasi kuni eshigim tagigacha bepul yetkazib berishdi. NOVA10 promokodi ham ishladi!"
+        </p>
+        <div class="flex items-center gap-3 pt-2">
+          <div class="w-10 h-10 rounded-full bg-indigo-600 text-white font-bold flex items-center justify-center text-sm">DR</div>
+          <div>
+            <h4 class="font-bold text-sm text-slate-900">Dilshod Rahimov</h4>
+            <p class="text-xs text-slate-500">Tadbirkor, Samarqand</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. KO'P BERILADIGAN SAVOLLAR (FAQ ACCORDION) -->
+  <section class="py-12 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-10">
+      <span class="text-teal-600 font-extrabold text-xs uppercase tracking-widest">Yordam Markazi</span>
+      <h2 class="font-display font-extrabold text-3xl text-slate-900 mt-1">Ko'p Beriladigan Savollar</h2>
+    </div>
+
+    <div class="space-y-3">
+      <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+        <button onclick="toggleFaq(0)" class="w-full px-6 py-4 text-left flex items-center justify-between font-bold text-slate-900 hover:text-blue-600 transition cursor-pointer">
+          <span>Muddatli to'lovga qanday xarid qilish mumkin?</span>
+          <i class="fa-solid fa-chevron-down text-sm text-slate-400 transition-transform duration-200" id="faqIcon0"></i>
+        </button>
+        <div id="faqBody0" class="hidden px-6 pb-4 text-sm text-slate-600 border-t border-slate-100 pt-3">
+          Faqat pasport (ID-karta) va bank kartasi orqali 15 daqiqa ichida Uzum Nasiya, Alif yoki Payme Nasiya orqali 3 oydan 12 oygacha boshlang'ich to'lovsiz rasmiylashtirishingiz mumkin.
+        </div>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+        <button onclick="toggleFaq(1)" class="w-full px-6 py-4 text-left flex items-center justify-between font-bold text-slate-900 hover:text-blue-600 transition cursor-pointer">
+          <span>Viloyatlarga yetkazib berish qancha vaqt oladi?</span>
+          <i class="fa-solid fa-chevron-down text-sm text-slate-400 transition-transform duration-200" id="faqIcon1"></i>
+        </button>
+        <div id="faqBody1" class="hidden px-6 pb-4 text-sm text-slate-600 border-t border-slate-100 pt-3">
+          O'zbekistonning barcha 12 viloyati va Qoraqalpog'iston Respublikasiga maxsus sug'urtalangan kuryerlik xizmati orqali 24 soat ichida yetkazib beriladi.
+        </div>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+        <button onclick="toggleFaq(2)" class="w-full px-6 py-4 text-left flex items-center justify-between font-bold text-slate-900 hover:text-blue-600 transition cursor-pointer">
+          <span>Rasmiy kafolat nimalarni o'z ichiga oladi?</span>
+          <i class="fa-solid fa-chevron-down text-sm text-slate-400 transition-transform duration-200" id="faqIcon2"></i>
+        </button>
+        <div id="faqBody2" class="hidden px-6 pb-4 text-sm text-slate-600 border-t border-slate-100 pt-3">
+          Barcha noutbuklar, monitorlar va kompyuter qismlariga 12 oydan 24 oygacha rasmiy servis kafolati beriladi. Zavod nuqsoni aniqlansa, yangisiga bepul almashtiriladi.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. OBUNA VA BEPUL KONSULTATSIYA PANELI -->
+  <section class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="rounded-3xl bg-gradient-to-r from-blue-600 to-teal-600 p-8 sm:p-12 text-white flex flex-col lg:flex-row items-center justify-between gap-8 shadow-xl shadow-blue-600/15">
+      <div class="max-w-xl text-center lg:text-left">
+        <h3 class="font-display font-extrabold text-2xl sm:text-3xl">Texnika tanlashda qiynalyapsizmi?</h3>
+        <p class="text-blue-100 text-sm sm:text-base mt-2">
+          Telefon raqamingizni qoldiring — mutaxassisimiz 5 daqiqada qo'ng'iroq qilib, byudjetingizga eng mos kompyuterni tanlashda bepul yordam beradi.
+        </p>
+      </div>
+      <form onsubmit="handleConsultation(event)" class="w-full max-w-md flex flex-col sm:flex-row gap-3">
+        <input type="tel" required placeholder="+998 90 123 45 67" class="flex-1 bg-white text-slate-900 placeholder-slate-400 rounded-2xl px-4 py-3.5 text-sm font-semibold focus:outline-none focus:ring-4 focus:ring-white/30" />
+        <button type="submit" class="bg-slate-900 hover:bg-slate-800 text-white font-bold px-6 py-3.5 rounded-2xl text-sm transition shrink-0 cursor-pointer">
+          Qo'ng'iroq kutish
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 10. FOOTER (LIGHT SLATE) -->
+  <footer class="bg-slate-50 border-t border-slate-200 pt-14 pb-8 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-slate-200">
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-600 to-teal-500 flex items-center justify-center text-white">
+              <i class="fa-solid fa-laptop-code text-lg"></i>
+            </div>
+            <span class="font-display font-extrabold text-xl text-slate-900">Tech<span class="text-blue-600">Nova</span></span>
+          </div>
+          <p class="text-sm text-slate-500 leading-relaxed">
+            O'zbekistondagi zamonaviy noutbuklar, professional ish stansiyalari va gaming texnika do'koni.
+          </p>
+          <div class="flex items-center gap-2.5">
+            <a href="#catalog" onclick="showToast('Telegram kanalimiz: @TechNovaUZ')" class="w-10 h-10 rounded-xl bg-white border border-slate-200 hover:border-blue-600 text-slate-600 hover:text-blue-600 flex items-center justify-center transition"><i class="fa-brands fa-telegram"></i></a>
+            <a href="#catalog" onclick="showToast('Instagram sahifamiz: @technova.uz')" class="w-10 h-10 rounded-xl bg-white border border-slate-200 hover:border-blue-600 text-slate-600 hover:text-blue-600 flex items-center justify-center transition"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#catalog" onclick="showToast('YouTube kanalimiz: TechNova Reviews')" class="w-10 h-10 rounded-xl bg-white border border-slate-200 hover:border-blue-600 text-slate-600 hover:text-blue-600 flex items-center justify-center transition"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-display font-bold text-slate-900 mb-4">Kategoriyalar</h4>
+          <ul class="space-y-2.5 text-sm text-slate-600">
+            <li><button onclick="quickJumpCategory('laptop')" class="hover:text-blue-600 transition cursor-pointer">Apple va Windows Noutbuklar</button></li>
+            <li><button onclick="quickJumpCategory('pc')" class="hover:text-blue-600 transition cursor-pointer">Tayyor Gaming va Ish PC</button></li>
+            <li><button onclick="quickJumpCategory('monitor')" class="hover:text-blue-600 transition cursor-pointer">4K va 240Hz Monitorlar</button></li>
+            <li><button onclick="quickJumpCategory('gpu')" class="hover:text-blue-600 transition cursor-pointer">NVIDIA RTX Videokartalar</button></li>
+            <li><button onclick="quickJumpCategory('accessory')" class="hover:text-blue-600 transition cursor-pointer">Klaviatura va Sichqonchalar</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-display font-bold text-slate-900 mb-4">Mijozlar uchun</h4>
+          <ul class="space-y-2.5 text-sm text-slate-600">
+            <li><a href="#builder-section" class="hover:text-blue-600 transition">Onlayn PC Konfigurator</a></li>
+            <li><button onclick="copyPromoCode('NOVA10')" class="hover:text-blue-600 transition cursor-pointer">Chegirma promokodi (NOVA10)</button></li>
+            <li><button onclick="toggleCartDrawer(true)" class="hover:text-blue-600 transition cursor-pointer">Savatcha va buyurtma</button></li>
+            <li><button onclick="openWishlistModal()" class="hover:text-blue-600 transition cursor-pointer">Sevimli mahsulotlar</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-display font-bold text-slate-900 mb-4">Aloqa ma'lumotlari</h4>
+          <ul class="space-y-3 text-sm text-slate-600">
+            <li class="flex items-start gap-2.5">
+              <i class="fa-solid fa-location-dot text-blue-600 mt-1"></i>
+              <span>Andijon sh., Marhamat tumani, lenskiy ko'chasi, 45</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-phone text-blue-600"></i>
+              <a href="tel:+99850 117 44 35" class="font-bold text-slate-900 hover:text-blue-600">+998 (50)  117 44 35  </a>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-clock text-teal-600"></i>
+              <span>Har kuni: 09:00 — 21:00</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>© 2026 TechNova UZ. Barcha huquqlar himoyalangan.</p>
+        <div class="flex items-center gap-2">
+          <span class="px-3 py-1 rounded-lg bg-white border border-slate-200 font-bold text-slate-700">UZCARD</span>
+          <span class="px-3 py-1 rounded-lg bg-white border border-slate-200 font-bold text-slate-700">HUMO</span>
+          <span class="px-3 py-1 rounded-lg bg-white border border-slate-200 font-bold text-blue-600">Click</span>
+          <span class="px-3 py-1 rounded-lg bg-white border border-slate-200 font-bold text-teal-600">Payme</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE-OVER SAVATCHA (LIGHT CART DRAWER) -->
+  <!-- ===================================================================== -->
+  <div id="cartDrawerOverlay" onclick="toggleCartDrawer(false)" class="fixed inset-0 z-50 modal-light-backdrop hidden transition-opacity"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white border-l border-slate-200 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <i class="fa-solid fa-bag-shopping text-blue-600 text-lg"></i>
+        <h3 class="font-display font-bold text-lg text-slate-900">Savatchangiz</h3>
+        <span id="drawerCartCount" class="bg-blue-50 text-blue-700 text-xs font-extrabold px-2.5 py-0.5 rounded-full">0 ta</span>
+      </div>
+      <button onclick="toggleCartDrawer(false)" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition cursor-pointer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-4">
+      <!-- Dinamik savatcha elementlari -->
+    </div>
+
+    <div id="cartFooter" class="p-5 border-t border-slate-200 bg-slate-50 space-y-4">
+      <div class="flex gap-2">
+        <input type="text" id="promoInput" placeholder="Promokod (NOVA10)" class="flex-1 bg-white border border-slate-300 focus:border-blue-600 rounded-xl px-3.5 py-2 text-sm text-slate-900 uppercase font-semibold focus:outline-none" />
+        <button onclick="applyPromoCode()" class="btn-nova-secondary px-4 py-2 rounded-xl text-sm font-bold cursor-pointer">
+          Qo'llash
+        </button>
+      </div>
+
+      <div class="space-y-1.5 text-sm">
+        <div class="flex justify-between text-slate-500">
+          <span>Mahsulotlar narxi:</span>
+          <span id="cartSubtotal" class="font-semibold text-slate-800">0 so'm</span>
+        </div>
+        <div id="discountRow" class="hidden flex justify-between text-teal-600 font-bold">
+          <span>Chegirma (NOVA10 -10%):</span>
+          <span id="cartDiscount">-0 so'm</span>
+        </div>
+        <div class="flex justify-between text-slate-500">
+          <span>Yetkazib berish:</span>
+          <span class="text-teal-600 font-bold">Bepul</span>
+        </div>
+        <div class="flex justify-between text-base font-display font-extrabold text-slate-900 pt-2 border-t border-slate-200">
+          <span>Jami to'lov:</span>
+          <span id="cartTotal" class="text-blue-600">0 so'm</span>
+        </div>
+      </div>
+
+      <button onclick="openCheckoutModal()" class="btn-nova-primary w-full py-3.5 rounded-2xl font-bold text-base flex items-center justify-center gap-2 cursor-pointer">
+        <span>Buyurtmani rasmiylashtirish</span>
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- QUICK-VIEW MODAL (MAHSULOT BATAFSIL) -->
+  <!-- ===================================================================== -->
+  <div id="productModal" class="fixed inset-0 z-50 modal-light-backdrop hidden flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white border border-slate-200 rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl my-8 relative">
+      <button onclick="closeProductModal()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-xl bg-slate-100 hover:bg-rose-500 text-slate-700 hover:text-white flex items-center justify-center transition cursor-pointer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="productModalContent" class="grid grid-cols-1 md:grid-cols-2"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SEVIMLILAR MODAL (WISHLIST) -->
+  <!-- ===================================================================== -->
+  <div id="wishlistModal" class="fixed inset-0 z-50 modal-light-backdrop hidden flex items-center justify-center p-4">
+    <div class="bg-white border border-slate-200 rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl">
+      <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+        <h3 class="font-display font-bold text-lg text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-heart text-rose-500"></i> Sevimli mahsulotlar
+        </h3>
+        <button onclick="closeWishlistModal()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="wishlistContainer" class="p-5 max-h-96 overflow-y-auto space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CHECKOUT MODAL (BUYURTMA RASMIYLASHTIRISH VA TASDIQLASH) -->
+  <!-- ===================================================================== -->
+  <div id="checkoutModal" class="fixed inset-0 z-50 modal-light-backdrop hidden flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white border border-slate-200 rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl my-8">
+      <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+        <h3 class="font-display font-bold text-lg text-slate-900">Buyurtmani rasmiylashtirish</h3>
+        <button onclick="closeCheckoutModal()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Forma -->
+      <form id="checkoutForm" onsubmit="submitOrder(event)" class="p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Ism va familiyangiz *</label>
+          <input type="text" id="custName" required placeholder="Masalan: Azizbek Karimov" class="w-full bg-slate-50 border border-slate-300 focus:bg-white focus:border-blue-600 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Telefon raqamingiz *</label>
+          <input type="tel" id="custPhone" required placeholder="+998 90 123 45 67" class="w-full bg-slate-50 border border-slate-300 focus:bg-white focus:border-blue-600 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Yetkazib berish usuli</label>
+          <select id="deliveryMethod" class="w-full bg-slate-50 border border-slate-300 focus:bg-white focus:border-blue-600 rounded-xl px-4 py-2.5 text-sm font-medium text-slate-900 focus:outline-none">
+            <option value="Toshkent kuryer (2 soatda bepul)">Toshkent kuryer orqali (2 soatda bepul)</option>
+            <option value="Viloyatlarga pochta (24 soatda)">Viloyatlarga kuryer/pochta (24 soatda)</option>
+            <option value="Do'kondan olib ketish">Do'kondan o'zim olib ketaman</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Manzilingiz *</label>
+          <input type="text" required placeholder="Shahar, tuman, ko'cha va uy raqami" class="w-full bg-slate-50 border border-slate-300 focus:bg-white focus:border-blue-600 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">To'lov turi</label>
+          <div class="grid grid-cols-2 gap-2 text-xs font-bold">
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer has-[:checked]:border-blue-600 has-[:checked]:bg-blue-50">
+              <input type="radio" name="payMethod" value="Click / Payme" checked class="accent-blue-600" /> Click / Payme
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer has-[:checked]:border-blue-600 has-[:checked]:bg-blue-50">
+              <input type="radio" name="payMethod" value="Uzcard / Humo" class="accent-blue-600" /> Uzcard / Humo
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer has-[:checked]:border-blue-600 has-[:checked]:bg-blue-50">
+              <input type="radio" name="payMethod" value="Naqd pul (Qabul qilganda)" class="accent-blue-600" /> Naqd (Qabulda)
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer has-[:checked]:border-blue-600 has-[:checked]:bg-blue-50">
+              <input type="radio" name="payMethod" value="Muddatli to'lov 0%" class="accent-blue-600" /> Muddatli to'lov
+            </label>
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-blue-50 border border-blue-100 flex justify-between items-center">
+          <span class="text-sm font-semibold text-slate-700">Jami to'lov:</span>
+          <span id="checkoutTotalDisplay" class="font-display font-extrabold text-lg text-blue-600">0 so'm</span>
+        </div>
+
+        <button type="submit" class="btn-nova-primary w-full py-3.5 rounded-2xl font-bold text-base cursor-pointer">
+          <i class="fa-solid fa-check-circle mr-1.5"></i> Buyurtmani tasdiqlash
+        </button>
+      </form>
+
+      <!-- Buyurtma tasdiqlangan ekran -->
+      <div id="orderSuccessScreen" class="hidden p-8 text-center space-y-4">
+        <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto">
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <h4 class="font-display font-extrabold text-2xl text-slate-900">Buyurtmangiz qabul qilindi!</h4>
+        <p class="text-sm text-slate-600 leading-relaxed" id="orderSuccessMsg">
+          Operatorimiz 5 daqiqa ichida siz bilan bog'lanadi.
+        </p>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700">
+          Buyurtma raqami: <span id="orderNumberDisplay" class="text-blue-600">#TN-8492</span>
+        </div>
+        <button onclick="resetCheckoutScreen()" class="btn-nova-primary w-full py-3 rounded-2xl font-bold text-sm cursor-pointer">
+          Xaridni davom ettirish
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST BILDIRISHNOMA -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT -->
+  <!-- ===================================================================== -->
+  <script>
+    const products = [
+      {
+        id: 1,
+        name: "Apple MacBook Pro 16\" M3 Max",
+        brand: "Apple",
+        category: "laptop",
+        categoryLabel: "Noutbuk",
+        price: 38900000,
+        oldPrice: 41500000,
+        rating: 5.0,
+        reviews: 52,
+        badge: "FLAGMAN",
+        image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=85",
+        shortSpec: "Apple M3 Max • 36GB RAM • 1TB SSD • Space Black",
+        specs: {
+          "Protsessor": "Apple M3 Max (14-core CPU, 30-core GPU)",
+          "Ekran": "16.2\" Liquid Retina XDR 120Hz",
+          "Tezkor xotira": "36GB Unified Memory",
+          "Xotira": "1TB NVMe SSD",
+          "Batareya": "22 soatgacha ishlash"
+        }
+      },
+      {
+        id: 2,
+        name: "ASUS ROG Zephyrus G16 (2026)",
+        brand: "ASUS",
+        category: "laptop",
+        categoryLabel: "Noutbuk",
+        price: 27400000,
+        oldPrice: 29800000,
+        rating: 4.9,
+        reviews: 41,
+        badge: "OLED 240Hz",
+        image: "https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=800&q=85",
+        shortSpec: "Core Ultra 9 • RTX 4080 12GB • 32GB • 1.85 kg",
+        specs: {
+          "Ekran": "16\" 2.5K ROG Nebula OLED 240Hz",
+          "Protsessor": "Intel Core Ultra 9 185H",
+          "Videokarta": "NVIDIA RTX 4080 12GB",
+          "RAM / SSD": "32GB LPDDR5X / 1TB PCIe 4.0",
+          "Vazni": "Atigi 1.85 kg alyuminiy korpus"
+        }
+      },
+      {
+        id: 3,
+        name: "TechNova Studio White RTX 4090",
+        brand: "NVIDIA",
+        category: "pc",
+        categoryLabel: "Tayyor PC",
+        price: 37500000,
+        oldPrice: 41000000,
+        rating: 5.0,
+        reviews: 37,
+        badge: "PRO BUILD",
+        image: "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=800&q=85",
+        shortSpec: "Core i9-14900K • RTX 4090 24GB • 64GB DDR5",
+        specs: {
+          "Protsessor": "Intel Core i9-14900K (6.0 GHz)",
+          "Videokarta": "NVIDIA GeForce RTX 4090 24GB",
+          "Tezkor xotira": "64GB DDR5 6400MHz White",
+          "SSD": "2TB Samsung 990 Pro NVMe",
+          "Sovutish": "360mm White Liquid Cooler"
+        }
+      },
+      {
+        id: 4,
+        name: "Samsung Odyssey G9 49\" OLED",
+        brand: "Samsung",
+        category: "monitor",
+        categoryLabel: "Monitor",
+        price: 16400000,
+        oldPrice: 18500000,
+        rating: 4.9,
+        reviews: 29,
+        badge: "-11%",
+        image: "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=800&q=85",
+        shortSpec: "49\" Dual QHD • 240Hz • 0.03ms OLED Curved",
+        specs: {
+          "Diagonal": "49 dyuym (1800R egilgan)",
+          "Ruxsat": "5120 x 1440 (Dual QHD)",
+          "Chastota": "240 Hz",
+          "Javob vaqti": "0.03 ms (GtG)",
+          "Panel": "Quantum Dot OLED"
+        }
+      },
+      {
+        id: 5,
+        name: "NVIDIA GeForce RTX 4080 Super",
+        brand: "NVIDIA",
+        category: "gpu",
+        categoryLabel: "Videokarta",
+        price: 14900000,
+        oldPrice: 16200000,
+        rating: 4.9,
+        reviews: 64,
+        badge: "TOP GPU",
+        image: "https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=800&q=85",
+        shortSpec: "16GB GDDR6X • DLSS 3.5 • Ray Tracing",
+        specs: {
+          "Video xotira": "16GB GDDR6X",
+          "Shina": "256-bit",
+          "Texnologiya": "NVIDIA DLSS 3.5 & Reflex",
+          "Portlar": "2x HDMI 2.1a, 3x DisplayPort",
+          "Tavsiya PSU": "750W"
+        }
+      },
+      {
+        id: 6,
+        name: "Apple MacBook Air 15\" M3",
+        brand: "Apple",
+        category: "laptop",
+        categoryLabel: "Noutbuk",
+        price: 17900000,
+        oldPrice: 19200000,
+        rating: 4.9,
+        reviews: 81,
+        badge: "YENGIL",
+        image: "https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?auto=format&fit=crop&w=800&q=85",
+        shortSpec: "Apple M3 • 16GB RAM • 512GB SSD • Starlight",
+        specs: {
+          "Chip": "Apple M3 (8-core CPU, 10-core GPU)",
+          "Ekran": "15.3\" Liquid Retina True Tone",
+          "Xotira": "16GB RAM / 512GB SSD",
+          "Qalinligi": "Atigi 11.5 mm",
+          "Batareya": "18 soatgacha"
+        }
+      },
+      {
+        id: 7,
+        name: "Logitech MX Master 3S Wireless",
+        brand: "Logitech",
+        category: "accessory",
+        categoryLabel: "Aksessuar",
+        price: 1350000,
+        oldPrice: 1550000,
+        rating: 4.9,
+        reviews: 112,
+        badge: "OFFICE PRO",
+        image: "https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=800&q=85",
+        shortSpec: "8000 DPI • Shovqinsiz tugmalar • MagSpeed",
+        specs: {
+          "Sensor": "Darkfield 8000 DPI (oynada ham ishlaydi)",
+          "G'ildirak": "MagSpeed elektromagnit skroll",
+          "Ulanish": "Bluetooth & Logi Bolt USB",
+          "Batareya": "70 kungacha bir zaryadda",
+          "Rang": "Pale Gray"
+        }
+      },
+      {
+        id: 8,
+        name: "MSI GeForce RTX 4070 Ti Super",
+        brand: "MSI",
+        category: "gpu",
+        categoryLabel: "Videokarta",
+        price: 11800000,
+        oldPrice: 12900000,
+        rating: 4.8,
+        reviews: 47,
+        badge: "16GB",
+        image: "https://images.unsplash.com/photo-1555617981-dac3880eac6e?auto=format&fit=crop&w=800&q=85",
+        shortSpec: "16GB GDDR6X • Ventus 3X OC • 256-bit",
+        specs: {
+          "Video xotira": "16GB GDDR6X",
+          "Sovutish": "TORX Fan 4.0 (3x ventilyator)",
+          "Boost Chastota": "2640 MHz",
+          "Shina": "256-bit",
+          "Kafolat": "24 oy"
+        }
+      },
+      {
+        id: 9,
+        name: "ASUS ProArt Display 27\" 4K",
+        brand: "ASUS",
+        category: "monitor",
+        categoryLabel: "Monitor",
+        price: 6850000,
+        oldPrice: 7500000,
+        rating: 4.8,
+        reviews: 33,
+        badge: "DIZAYN",
+        image: "https://images.unsplash.com/photo-1547119957-637f8679db1e?auto=format&fit=crop&w=800&q=85",
+        shortSpec: "27\" 4K UHD IPS • 100% sRGB • USB-C 96W",
+        specs: {
+          "Diagonal": "27 dyuym 4K UHD (3840x2160)",
+          "Rang aniqligi": "Calman Verified Delta E < 2",
+          "USB-C": "96W Power Delivery (MacBook zaryadlaydi)",
+          "Ergonomika": "Balandlik va burilish sozlanadi",
+          "Rang qamrovi": "100% sRGB, 100% Rec.709"
+        }
+      },
+      {
+        id: 10,
+        name: "TechNova Creator Ryzen 7 7800X3D",
+        brand: "ASUS",
+        category: "pc",
+        categoryLabel: "Tayyor PC",
+        price: 19400000,
+        oldPrice: 21200000,
+        rating: 4.9,
+        reviews: 45,
+        badge: "-8%",
+        image: "https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=800&q=85",
+        shortSpec: "Ryzen 7 7800X3D • RTX 4070 Super • 32GB DDR5",
+        specs: {
+          "Protsessor": "AMD Ryzen 7 7800X3D (5.0 GHz)",
+          "Videokarta": "ASUS Dual RTX 4070 Super 12GB",
+          "RAM": "32GB DDR5 6000MHz",
+          "SSD": "1TB NVMe Gen4",
+          "Quvvat bloki": "750W 80+ Gold"
+        }
+      },
+      {
+        id: 11,
+        name: "Logitech G915 TKL Wireless White",
+        brand: "Logitech",
+        category: "accessory",
+        categoryLabel: "Aksessuar",
+        price: 2450000,
+        oldPrice: 2790000,
+        rating: 4.8,
+        reviews: 59,
+        badge: "LIGHTSPEED",
+        image: "https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=800&q=85",
+        shortSpec: "Ultra-yupqa mexanik • LIGHTSPEED • Oq dizayn",
+        specs: {
+          "Format": "TKL (Tenkeyless kompakt)",
+          "Switchlar": "GL Tactile past profilli",
+          "Ulanish": "LIGHTSPEED 1ms & Bluetooth",
+          "Korpus": "Aviatsiya alyuminiysi",
+          "Batareya": "40 soatgacha"
+        }
+      },
+      {
+        id: 12,
+        name: "MSI Katana 15 B13V Gaming",
+        brand: "MSI",
+        category: "laptop",
+        categoryLabel: "Noutbuk",
+        price: 14200000,
+        oldPrice: 15600000,
+        rating: 4.7,
+        reviews: 68,
+        badge: "OMMABOP",
+        image: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=800&q=85",
+        shortSpec: "15.6\" 144Hz • Core i7-13620H • RTX 4060 8GB",
+        specs: {
+          "Ekran": "15.6\" Full HD 144Hz IPS",
+          "Protsessor": "Intel Core i7-13620H",
+          "Videokarta": "NVIDIA GeForce RTX 4060 8GB",
+          "Xotira": "16GB DDR5 / 1TB NVMe SSD",
+          "Sovutish": "Cooler Boost 5 (2 ventilyator)"
+        }
+      }
+    ];
+
+    let cart = JSON.parse(localStorage.getItem('technova_cart')) || [];
+    let wishlist = JSON.parse(localStorage.getItem('technova_wishlist')) || [];
+    let currentCategory = 'all';
+    let currentBrand = 'all';
+    let currentSearch = '';
+    let currentSort = 'featured';
+    let promoApplied = false;
+
+    function formatPrice(num) {
+      return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm";
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('productsGrid');
+      const emptyState = document.getElementById('emptyState');
+      const resultsCount = document.getElementById('resultsCount');
+
+      let filtered = products.filter(p => {
+        const matchesCat = currentCategory === 'all' || p.category === currentCategory;
+        const matchesBrand = currentBrand === 'all' || p.brand === currentBrand;
+        const matchesSearch = p.name.toLowerCase().includes(currentSearch.toLowerCase()) ||
+                              p.brand.toLowerCase().includes(currentSearch.toLowerCase()) ||
+                              p.shortSpec.toLowerCase().includes(currentSearch.toLowerCase());
+        return matchesCat && matchesBrand && matchesSearch;
+      });
+
+      if (currentSort === 'price-asc') {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (currentSort === 'price-desc') {
+        filtered.sort((a, b) => b.price - a.price);
+      } else if (currentSort === 'rating') {
+        filtered.sort((a, b) => b.rating - a.rating);
+      }
+
+      resultsCount.textContent = `${filtered.length} ta mahsulot`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered.map(product => {
+        const isWished = wishlist.includes(product.id);
+        return `
+          <div class="product-card rounded-3xl overflow-hidden flex flex-col justify-between group">
+            <div>
+              <div class="relative h-52 overflow-hidden bg-slate-100">
+                <img
+                  src="${product.image}"
+                  onerror="this.src='https://placehold.co/600x400/F8FAFC/2563EB?text=${encodeURIComponent(product.name)}'"
+                  alt="${product.name}"
+                  onclick="openProductModal(${product.id})"
+                  class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500 cursor-pointer"
+                />
+
+                ${product.badge ? `<span class="absolute top-3 left-3 bg-blue-600 text-white text-[11px] font-extrabold px-2.5 py-1 rounded-xl shadow-sm">${product.badge}</span>` : ''}
+
+                <button
+                  onclick="toggleWishlist(${product.id})"
+                  class="absolute top-3 right-3 w-9 h-9 rounded-xl bg-white/90 hover:bg-white shadow-sm border border-slate-200 flex items-center justify-center transition cursor-pointer ${isWished ? 'text-rose-500' : 'text-slate-500 hover:text-rose-500'}"
+                  title="Sevimlilarga qo'shish"
+                >
+                  <i class="fa-${isWished ? 'solid' : 'regular'} fa-heart"></i>
+                </button>
+
+                <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-xs">
+                  <span class="px-2.5 py-0.5 rounded-lg bg-white/95 text-slate-700 font-bold shadow-sm">${product.brand}</span>
+                  <span class="px-2.5 py-0.5 rounded-lg bg-white/95 text-amber-500 font-extrabold shadow-sm flex items-center gap-1">
+                    <i class="fa-solid fa-star text-[10px]"></i> ${product.rating}
+                  </span>
+                </div>
+              </div>
+
+              <div class="p-5">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-teal-600">${product.categoryLabel}</span>
+                <h3 onclick="openProductModal(${product.id})" class="font-display font-bold text-base text-slate-900 group-hover:text-blue-600 transition cursor-pointer line-clamp-1 mt-0.5">
+                  ${product.name}
+                </h3>
+                <p class="text-xs text-slate-500 mt-1.5 line-clamp-1">${product.shortSpec}</p>
+              </div>
+            </div>
+
+            <div class="px-5 pb-5 pt-3 border-t border-slate-100 flex flex-col gap-3">
+              <div>
+                ${product.oldPrice ? `<span class="text-xs text-slate-400 line-through block">${formatPrice(product.oldPrice)}</span>` : '<span class="text-xs text-emerald-600 font-semibold block">Sotuvda mavjud</span>'}
+                <span class="font-display font-extrabold text-lg text-slate-900">${formatPrice(product.price)}</span>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button
+                  onclick="addToCart(${product.id})"
+                  class="btn-nova-primary flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <i class="fa-solid fa-bag-shopping"></i>
+                  <span>Savatchaga</span>
+                </button>
+                <button
+                  onclick="openProductModal(${product.id})"
+                  class="btn-nova-secondary py-2.5 px-3.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer"
+                  title="Batafsil ma'lumot"
+                >
+                  Batafsil
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = "cat-btn px-5 py-2.5 rounded-2xl text-sm font-bold whitespace-nowrap transition cursor-pointer bg-blue-600 text-white shadow-md shadow-blue-600/20";
+        } else {
+          btn.className = "cat-btn px-5 py-2.5 rounded-2xl text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200";
+        }
+      });
+      renderProducts();
+    }
+
+    function quickJumpCategory(cat) {
+      filterCategory(cat);
+      document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function filterBrand(brand) {
+      currentBrand = brand;
+      document.querySelectorAll('.brand-btn').forEach(btn => {
+        if (btn.dataset.brand === brand) {
+          btn.className = "brand-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer bg-slate-900 text-white";
+        } else {
+          btn.className = "brand-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer bg-white border border-slate-200 text-slate-600 hover:border-blue-600 hover:text-blue-600";
+        }
+      });
+      renderProducts();
+    }
+
+    function handleSearch(val) {
+      currentSearch = val.trim();
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (clearBtn) clearBtn.classList.toggle('hidden', currentSearch.length === 0);
+      renderProducts();
+    }
+
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      const mob = document.getElementById('mobileSearchInput');
+      if (mob) mob.value = '';
+      handleSearch('');
+    }
+
+    function handleSort(val) {
+      currentSort = val;
+      renderProducts();
+    }
+
+    function resetFilters() {
+      clearSearch();
+      filterCategory('all');
+      filterBrand('all');
+      document.getElementById('sortSelect').value = 'featured';
+      currentSort = 'featured';
+      renderProducts();
+    }
+
+    // SAVATCHA FUNKSIYALARI
+    function saveCart() {
+      localStorage.setItem('technova_cart', JSON.stringify(cart));
+      updateCartUI();
+    }
+
+    function addToCart(productId, customItem = null) {
+      if (customItem) {
+        cart.push(customItem);
+        saveCart();
+        showToast(`"${customItem.name}" savatchaga qo'shildi!`);
+        return;
+      }
+
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          image: product.image,
+          qty: 1
+        });
+      }
+      saveCart();
+      showToast(`"${product.name}" savatchaga qo'shildi!`);
+    }
+
+    function updateCartQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      saveCart();
+    }
+
+    function removeCartItem(index) {
+      const removed = cart[index];
+      cart.splice(index, 1);
+      saveCart();
+      showToast(`"${removed.name}" o'chirildi`, 'info');
+    }
+
+    function updateCartUI() {
+      const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cartBadge').textContent = totalCount;
+      document.getElementById('drawerCartCount').textContent = `${totalCount} ta`;
+
+      const container = document.getElementById('cartItemsContainer');
+      const footer = document.getElementById('cartFooter');
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-16">
+            <div class="w-16 h-16 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center text-2xl mx-auto mb-3">
+              <i class="fa-solid fa-bag-shopping"></i>
+            </div>
+            <p class="font-bold text-slate-900">Savatchangiz bo'sh</p>
+            <p class="text-xs text-slate-500 mt-1 mb-5">Katalogdan kerakli texnikani tanlang</p>
+            <button onclick="toggleCartDrawer(false)" class="btn-nova-primary px-5 py-2.5 rounded-xl text-xs font-bold cursor-pointer">
+              Katalogga o'tish
+            </button>
+          </div>
+        `;
+        footer.classList.add('hidden');
+        return;
+      }
+
+      footer.classList.remove('hidden');
+      container.innerHTML = cart.map((item, idx) => `
+        <div class="flex gap-3.5 bg-slate-50 border border-slate-200 rounded-2xl p-3">
+          <img src="${item.image}" onerror="this.src='https://placehold.co/150x150/F8FAFC/2563EB?text=Tech'" alt="${item.name}" class="w-20 h-20 rounded-xl object-cover shrink-0 bg-white border border-slate-200" />
+          <div class="flex-1 min-w-0">
+            <div class="flex items-start justify-between gap-2">
+              <h4 class="font-bold text-sm text-slate-900 truncate">${item.name}</h4>
+              <button onclick="removeCartItem(${idx})" class="text-slate-400 hover:text-rose-500 text-xs p-1 cursor-pointer" title="O'chirish">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </div>
+            <p class="text-xs font-extrabold text-blue-600 mt-1">${formatPrice(item.price)}</p>
+            <div class="flex items-center gap-2 mt-2.5">
+              <button onclick="updateCartQty(${idx}, -1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 hover:border-blue-600 text-slate-800 text-xs font-bold flex items-center justify-center cursor-pointer">-</button>
+              <span class="text-xs font-extrabold text-slate-900 w-6 text-center">${item.qty}</span>
+              <button onclick="updateCartQty(${idx}, 1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 hover:border-blue-600 text-slate-800 text-xs font-bold flex items-center justify-center cursor-pointer">+</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      const discount = promoApplied ? Math.round(subtotal * 0.1) : 0;
+      const total = subtotal - discount;
+
+      document.getElementById('cartSubtotal').textContent = formatPrice(subtotal);
+      const discountRow = document.getElementById('discountRow');
+      if (promoApplied) {
+        discountRow.classList.remove('hidden');
+        document.getElementById('cartDiscount').textContent = `-${formatPrice(discount)}`;
+      } else {
+        discountRow.classList.add('hidden');
+      }
+      document.getElementById('cartTotal').textContent = formatPrice(total);
+      document.getElementById('checkoutTotalDisplay').textContent = formatPrice(total);
+    }
+
+    function toggleCartDrawer(open) {
+      const overlay = document.getElementById('cartDrawerOverlay');
+      const drawer = document.getElementById('cartDrawer');
+      if (open) {
+        overlay.classList.remove('hidden');
+        setTimeout(() => drawer.classList.remove('translate-x-full'), 10);
+      } else {
+        drawer.classList.add('translate-x-full');
+        setTimeout(() => overlay.classList.add('hidden'), 300);
+      }
+    }
+
+    function applyPromoCode() {
+      const code = document.getElementById('promoInput').value.trim().toUpperCase();
+      if (code === 'NOVA10') {
+        promoApplied = true;
+        updateCartUI();
+        showToast("NOVA10 promokodi qo'llanildi! 10% chegirma berildi.");
+      } else {
+        showToast("Noto'g'ri promokod! Sinab ko'ring: NOVA10", "error");
+      }
+    }
+
+    function copyPromoCode(code) {
+      const tempInput = document.createElement('input');
+      tempInput.value = code;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      document.getElementById('promoInput').value = code;
+      showToast(`Promokod "${code}" nusxalandi!`);
+    }
+
+    // SEVIMLILAR
+    function toggleWishlist(id) {
+      const idx = wishlist.indexOf(id);
+      const product = products.find(p => p.id === id);
+      if (idx === -1) {
+        wishlist.push(id);
+        showToast(`"${product.name}" sevimlilarga qo'shildi!`);
+      } else {
+        wishlist.splice(idx, 1);
+        showToast(`"${product.name}" sevimlilardan olib tashlandi`, 'info');
+      }
+      localStorage.setItem('technova_wishlist', JSON.stringify(wishlist));
+      updateWishlistBadge();
+      renderProducts();
+      renderWishlistModal();
+    }
+
+    function updateWishlistBadge() {
+      document.getElementById('wishlistBadge').textContent = wishlist.length;
+    }
+
+    function openWishlistModal() {
+      renderWishlistModal();
+      document.getElementById('wishlistModal').classList.remove('hidden');
+    }
+
+    function closeWishlistModal() {
+      document.getElementById('wishlistModal').classList.add('hidden');
+    }
+
+    function renderWishlistModal() {
+      const container = document.getElementById('wishlistContainer');
+      const items = products.filter(p => wishlist.includes(p.id));
+      if (items.length === 0) {
+        container.innerHTML = `<p class="text-center text-slate-500 text-sm py-8">Sevimli mahsulotlar ro'yxati bo'sh.</p>`;
+        return;
+      }
+      container.innerHTML = items.map(p => `
+        <div class="flex items-center justify-between gap-3 bg-slate-50 border border-slate-200 p-3 rounded-2xl">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="${p.image}" alt="${p.name}" class="w-14 h-14 rounded-xl object-cover shrink-0 bg-white" />
+            <div class="min-w-0">
+              <h4 class="font-bold text-sm text-slate-900 truncate">${p.name}</h4>
+              <p class="text-xs font-extrabold text-blue-600">${formatPrice(p.price)}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="addToCart(${p.id}); closeWishlistModal()" class="btn-nova-primary px-3 py-2 rounded-xl text-xs font-bold cursor-pointer">
+              <i class="fa-solid fa-bag-shopping"></i>
+            </button>
+            <button onclick="toggleWishlist(${p.id})" class="w-8 h-8 rounded-xl bg-white border border-slate-200 hover:bg-rose-500 text-slate-500 hover:text-white flex items-center justify-center text-xs cursor-pointer">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // QUICK-VIEW MODAL
+    function openProductModal(id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+
+      const specsHtml = Object.entries(p.specs).map(([key, val]) => `
+        <div class="flex justify-between py-2 border-b border-slate-200/70 text-xs sm:text-sm">
+          <span class="text-slate-500">${key}:</span>
+          <span class="text-slate-900 font-bold text-right">${val}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('productModalContent').innerHTML = `
+        <div class="bg-slate-100 relative min-h-[280px] flex items-center justify-center">
+          <img src="${p.image}" onerror="this.src='https://placehold.co/600x600/F8FAFC/2563EB?text=${encodeURIComponent(p.name)}'" alt="${p.name}" class="w-full h-full object-cover" />
+          <span class="absolute top-4 left-4 bg-blue-600 text-white text-xs font-extrabold px-3 py-1 rounded-xl shadow">${p.brand}</span>
+        </div>
+        <div class="p-6 sm:p-8 flex flex-col justify-between space-y-5">
+          <div>
+            <div class="flex items-center gap-2 text-amber-500 text-xs font-bold mb-1.5">
+              <i class="fa-solid fa-star"></i> ${p.rating} (${p.reviews} ta sharh)
+            </div>
+            <h3 class="font-display font-extrabold text-2xl text-slate-900">${p.name}</h3>
+            <div class="mt-3">
+              ${p.oldPrice ? `<span class="text-xs text-slate-400 line-through block">${formatPrice(p.oldPrice)}</span>` : ''}
+              <span class="font-display font-extrabold text-2xl text-blue-600">${formatPrice(p.price)}</span>
+            </div>
+
+            <div class="mt-5">
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2">Texnik xususiyatlari</h4>
+              <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200">
+                ${specsHtml}
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 pt-2">
+            <button onclick="addToCart(${p.id}); closeProductModal()" class="btn-nova-primary flex-1 py-3.5 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 cursor-pointer">
+              <i class="fa-solid fa-bag-shopping"></i>
+              <span>Savatchaga qo'shish</span>
+            </button>
+            <button onclick="toggleWishlist(${p.id}); openProductModal(${p.id})" class="btn-nova-secondary p-3.5 rounded-2xl text-rose-500 cursor-pointer" title="Sevimlilar">
+              <i class="fa-${wishlist.includes(p.id) ? 'solid' : 'regular'} fa-heart text-lg"></i>
+            </button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('productModal').classList.remove('hidden');
+    }
+
+    function closeProductModal() {
+      document.getElementById('productModal').classList.add('hidden');
+    }
+
+    // SMART PC BUILDER
+    function updateBuilder() {
+      const cpuEl = document.getElementById('buildCpu');
+      const gpuEl = document.getElementById('buildGpu');
+      const ramEl = document.getElementById('buildRam');
+      const ssdEl = document.getElementById('buildSsd');
+      const caseEl = document.getElementById('buildCase');
+
+      const baseBoardPsu = 2500000;
+      const total = baseBoardPsu +
+                    parseInt(cpuEl.value) +
+                    parseInt(gpuEl.value) +
+                    parseInt(ramEl.value) +
+                    parseInt(ssdEl.value) +
+                    parseInt(caseEl.value);
+
+      const cpuOpt = cpuEl.options[cpuEl.selectedIndex];
+      const gpuOpt = gpuEl.options[gpuEl.selectedIndex];
+      const ramOpt = ramEl.options[ramEl.selectedIndex];
+      const ssdOpt = ssdEl.options[ssdEl.selectedIndex];
+      const caseOpt = caseEl.options[caseEl.selectedIndex];
+
+      const totalWatt = 70 +
+                        parseInt(cpuOpt.dataset.watt) +
+                        parseInt(gpuOpt.dataset.watt) +
+                        parseInt(ramOpt.dataset.watt) +
+                        parseInt(ssdOpt.dataset.watt) +
+                        parseInt(caseOpt.dataset.watt);
+
+      const cpuScore = parseInt(cpuOpt.dataset.score);
+      const gpuScore = parseInt(gpuOpt.dataset.score);
+      const avgScore = Math.round((cpuScore + gpuScore) / 2);
+
+      const compatBadge = document.getElementById('compatBadge');
+      if (Math.abs(cpuScore - gpuScore) > 22) {
+        compatBadge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold";
+        compatBadge.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> CPU/GPU balansini tekshiring`;
+      } else {
+        compatBadge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold";
+        compatBadge.innerHTML = `<i class="fa-solid fa-circle-check"></i> Moslik: 100% Ideal`;
+      }
+
+      document.getElementById('buildTotalPrice').textContent = formatPrice(total);
+      document.getElementById('buildWatt').textContent = `${totalWatt}W`;
+      document.getElementById('fps1080').textContent = `~${Math.round(avgScore * 2.45)} FPS`;
+      document.getElementById('fps2k').textContent = `~${Math.round(avgScore * 1.88)} FPS`;
+      document.getElementById('buildProgress').style.width = `${avgScore}%`;
+    }
+
+    function addCustomBuildToCart() {
+      const cpuEl = document.getElementById('buildCpu');
+      const gpuEl = document.getElementById('buildGpu');
+      const ramEl = document.getElementById('buildRam');
+      const ssdEl = document.getElementById('buildSsd');
+      const caseEl = document.getElementById('buildCase');
+
+      const total = 2500000 +
+                    parseInt(cpuEl.value) +
+                    parseInt(gpuEl.value) +
+                    parseInt(ramEl.value) +
+                    parseInt(ssdEl.value) +
+                    parseInt(caseEl.value);
+
+      const cpuName = cpuEl.options[cpuEl.selectedIndex].dataset.name;
+      const gpuName = gpuEl.options[gpuEl.selectedIndex].dataset.name;
+
+      addToCart(null, {
+        id: Date.now(),
+        name: `Custom PC (${cpuName} + ${gpuName})`,
+        price: total,
+        image: "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=600&q=80",
+        qty: 1
+      });
+
+      toggleCartDrawer(true);
+    }
+
+    // CHECKOUT VA TASDIQLASH
+    function openCheckoutModal() {
+      toggleCartDrawer(false);
+      document.getElementById('checkoutForm').classList.remove('hidden');
+      document.getElementById('orderSuccessScreen').classList.add('hidden');
+      document.getElementById('checkoutModal').classList.remove('hidden');
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById('checkoutModal').classList.add('hidden');
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      const name = document.getElementById('custName').value;
+      const orderNum = '#TN-' + Math.floor(1000 + Math.random() * 9000);
+
+      document.getElementById('orderNumberDisplay').textContent = orderNum;
+      document.getElementById('orderSuccessMsg').textContent = `Hurmatli ${name}, buyurtmangiz muvaffaqiyatli ro'yxatga olindi! Operatorimiz 5 daqiqa ichida bog'lanadi.`;
+
+      document.getElementById('checkoutForm').classList.add('hidden');
+      document.getElementById('orderSuccessScreen').classList.remove('hidden');
+
+      cart = [];
+      promoApplied = false;
+      saveCart();
+    }
+
+    function resetCheckoutScreen() {
+      closeCheckoutModal();
+      document.getElementById('checkoutForm').reset();
+    }
+
+    function handleConsultation(e) {
+      e.preventDefault();
+      e.target.reset();
+      showToast("So'rovingiz qabul qilindi! Mutaxassisimiz tez orada bog'lanadi.");
+    }
+
+    function toggleFaq(index) {
+      const body = document.getElementById(`faqBody${index}`);
+      const icon = document.getElementById(`faqIcon${index}`);
+      body.classList.toggle('hidden');
+      icon.classList.toggle('rotate-180');
+    }
+
+    // TOAST
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const styleClass = type === 'error'
+        ? 'bg-rose-600 text-white border-rose-700'
+        : type === 'info'
+          ? 'bg-slate-800 text-white border-slate-700'
+          : 'bg-slate-900 text-white border-slate-800';
+
+      const iconHtml = type === 'error'
+        ? '<i class="fa-solid fa-circle-exclamation text-rose-200"></i>'
+        : '<i class="fa-solid fa-circle-check text-teal-400"></i>';
+
+      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-2xl border shadow-xl text-sm font-semibold transform transition-all duration-300 translate-y-4 opacity-0 ${styleClass}`;
+      toast.innerHTML = `${iconHtml}<span>${message}</span>`;
+
+      container.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-4', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-4', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderProducts();
+      updateCartUI();
+      updateWishlistBadge();
+      updateBuilder();
+    });
+  </script>
+</body>
+</html>
